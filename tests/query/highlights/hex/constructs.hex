@@ -1,0 +1,26 @@
+@deriving(Json)
+// ^ @attribute
+type shape = Circle({radius: float}) | Dot
+//   ^ @type
+//           ^ @constructor
+//                   ^ @variable.other.member
+//                           ^ @type.builtin
+
+let area = (s: shape): float =>
+//  ^ @function
+//          ^ @variable.parameter
+  switch s {
+//^ @keyword.control.conditional
+  | Circle({radius}) => Math.pi * radius
+//  ^ @constructor
+//                      ^ @namespace
+//                           ^ @variable.other.member
+  | Dot => 0.0
+//         ^ @constant.numeric.float
+  }
+
+let show = (names: array<string>): string =>
+  names->Array.map(String.trim)->Array.join(", ")
+//       ^ @namespace
+//             ^ @function
+//                                          ^ @string

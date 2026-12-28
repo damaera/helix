@@ -67,6 +67,7 @@ hare-lsp = { command = "hare-lsp", args = ["-S"] }
 harper-ls = { command = "harper-ls", args = ["--stdio"] }
 haskell-language-server = { command = "haskell-language-server-wrapper", args = ["--lsp"] }
 hdls = { command = "hdls" }
+hex-lsp = { command = "hex", args = ["lsp"] }
 hyprls = { command = "hyprls" }
 hyuga = { command = "hyuga" }
 idris2-lsp = { command = "idris2-lsp" }
@@ -5655,3 +5656,19 @@ comment-tokens = ["REM", "::"]
 [[grammar]]
 name = "batch"
 source = { git = "https://github.com/wharflab/tree-sitter-batch", rev = "5fc5f54267ef9a78e7a5319b80e092194252aabf" }
+
+[[language]]
+name = "hex"
+scope = "source.hex"
+injection-regex = "hex"
+file-types = ["hex"]
+roots = ["hex.toml"]
+comment-tokens = ["//"]
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["hex-lsp"]
+auto-format = true
+
+[[grammar]]
+name = "hex"
+source = { git = "https://github.com/hex-dot-sh/hex", rev = "8fbbf468eea6942cecbda157b261adce906797ff", subpath = "editors/tree-sitter-hex" }
